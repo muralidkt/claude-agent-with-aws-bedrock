@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "claude-agent-bedrock"
+version = "0.1.0"
+description = "CLI chat interface for Claude Agent SDK using AWS Bedrock (EU region)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Murali K", email = "muralidkt@gmail.com" },
+]
+keywords = ["claude", "aws", "bedrock", "cli", "ai", "agent"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "claude-agent-sdk>=0.1.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/muralidkt/claude-agent-with-aws-bedrock"
+Documentation = "https://github.com/muralidkt/claude-agent-with-aws-bedrock#readme"
+Repository = "https://github.com/muralidkt/claude-agent-with-aws-bedrock"
+
+[project.scripts]
+claude-chat = "claude_agent_bedrock.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claude_agent_bedrock"]
+
+[tool.hatch.envs.default]
+dependencies = [
+    "claude-agent-sdk",
+]
+
+[tool.hatch.envs.default.env-vars]
+# Enable Bedrock integration
+CLAUDE_CODE_USE_BEDROCK = "1"
+
+# Set EU region for GDPR compliance
+AWS_REGION = "eu-central-1"
+
+# Configure primary model (Claude Sonnet 4.5 in EU)
+ANTHROPIC_MODEL = "eu.anthropic.claude-sonnet-4-5-20250929-v1:0"
+
+# Configure small/fast model (also in EU region)
+ANTHROPIC_SMALL_FAST_MODEL = "eu.anthropic.claude-sonnet-4-5-20250929-v1:0"
+ANTHROPIC_SMALL_FAST_MODEL_AWS_REGION = "eu-central-1"
+
+# Recommended output token settings for Bedrock
+CLAUDE_CODE_MAX_OUTPUT_TOKENS = "4096"
+MAX_THINKING_TOKENS = "1024"
+
+# AWS credentials - configure these based on your auth method
+# For AWS CLI or SSO: set AWS_PROFILE
+# AWS_PROFILE = "your-profile-name"
+# For direct credentials: set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY
+# AWS_ACCESS_KEY_ID = ""
+# AWS_SECRET_ACCESS_KEY = ""
+
+[tool.hatch.envs.default.scripts]
+chat = "python -m claude_agent_bedrock"
+
